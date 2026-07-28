@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <form action="/book/{{ book_id }}/update" method="POST">
+        <div>
+            <input type="number" name="current_pages" placeholder="Current page">
+        </div>
+        <div>
+            <button type="submit"> Submit </button>
+        </div>
+    </form>
+
+{% endblock %}

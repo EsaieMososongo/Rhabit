@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+
+{% block main %}
+  <form action= "/signup" method = "POST">
+    <div>
+        <input type= "text" name="username"  placeholder="Username">
+    </div>
+    <div>
+        <input type= "password" name="password"  placeholder="Password">
+    </div>
+     <div>
+        <input type= "text" name="confirmation"  placeholder="Confirmation">
+    </div>
+     <div>
+        <button type= "submit"> Register</button>
+    </div>
+
+  </form>
+
+
+
+{% endblock %}
+

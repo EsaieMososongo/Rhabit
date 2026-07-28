@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <div class="container mt-4">
+        <form action= "/add_book" method = "POST">
+            <div>
+                <input type= "text" name="title"  placeholder="Book Title">
+            </div>
+            <div>
+                <input type= "number" name="pages_per_day"  placeholder="Pages per day ">
+            </div>
+            <div>
+                <input type= "number" name="current_pages"  placeholder="Current pages">
+            </div>
+            <div>
+                <input type= "number" name="total_pages"  placeholder="Book total pages ">
+            </div>
+            <div>
+                <button type="submit">Add Book</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}
+</div>

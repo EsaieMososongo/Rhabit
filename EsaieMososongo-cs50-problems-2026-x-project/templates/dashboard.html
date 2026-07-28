@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block main %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Books</h2>
+    <a href="/add_book" class="btn btn-primary">+ Add Book</a>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+
+                <h5 class="card-title">{{ book.title }}</h5>
+
+                {% if book.pace == "aggressive" %}
+                    <span class="badge bg-danger">Aggressive</span>
+                {% elif book.pace == "medium" %}
+                    <span class="badge bg-warning text-dark">Medium</span>
+                {% else %}
+                    <span class="badge bg-success">Slow</span>
+                {% endif %}
+
+                <div class="progress mt-3">
+                    <div class="progress-bar" style="width: {{ book.progress }}%">
+                        {{ book.progress }}%
+                    </div>
+                </div>
+                <p class="mt-2 text-muted">Page {{ book.current_pages }} of {{ book.total_pages }}</p>
+                <p class="card-text">Finish by: {{ book.finish_date }}</p>
+
+            </div>
+            <div class="card-footer">
+                <a href="/book/{{ book.id }}" class="btn btn-outline-primary btn-sm">View</a>
+                <a href="/book/{{ book.id }}/update" class="btn btn-outline-secondary btn-sm">Update Progress</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
